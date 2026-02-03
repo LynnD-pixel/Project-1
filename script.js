@@ -51,10 +51,13 @@ function addResultToUI(originalUrl, shortUrl) {
             return;
         }
 
-       
+        const fakeShort = "https://short.ly/" + Math.random().toString(36).slice(2, 7);
+
+        addResultToUI(value, fakeShort);
+        input.value = "";
     });
 
-    // event delegation
+    // Copy button (event delegation)
     resultsList.addEventListener("click", async (e) => {
         const btn = e.target.closest(".copy-btn");
         if (!btn) return;
