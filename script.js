@@ -22,4 +22,35 @@ function isValidUrl(value) {
     }
 }
 
-function addResult
+function addResultToUI(originalUrl, shortUrl) {
+    const li = document.createElement("li");
+    li.className = "result-item";
+
+    li.innerHTML =
+        `<div class="result-original">${originalUrl}</div>
+         <div class= "result-right">
+           <a class= "result-short" href="${shortUrl}" target="_blank" rel="noreferrer">
+           <button class="copy-btn" type="button">Copy</button>
+        </div>`;
+
+    resultsList.prepend(li);
+    }
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const value =input.value.trim();
+
+        //Validation
+        clearError();
+        if (value === "") {
+            showError("Please add a link");
+            return;
+        }
+        if (!isValidUrl(value)) {
+            showError("Please enter a valid URL");
+            return;
+        }
+        
+
+    })
+
