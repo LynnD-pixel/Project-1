@@ -35,7 +35,7 @@ function addResultToUI(originalUrl, shortUrl) {
 
     resultsList.prepend(li);
     }
-
+    //Events
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         const value =input.value.trim();
@@ -50,7 +50,21 @@ function addResultToUI(originalUrl, shortUrl) {
             showError("Please enter a valid URL");
             return;
         }
-        
 
-    })
+       
+    });
+
+    // event delegation
+    resultsList.addEventListener("click", async (e) => {
+        const btn = e.target.closest(".copy-btn");
+        if (!btn) return;
+
+        const shortLink = btn.parentElement.querySelector(".result-short").textContent;
+        try {
+            await navigator.clipboard.writeText(shortLink);
+            btn.textContent = "Copied!";
+        } catch {
+            btn.textContent = "Failed";
+        }
+    });
 
