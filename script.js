@@ -51,11 +51,26 @@ function addResultToUI(originalUrl, shortUrl) {
             return;
         }
 
-        const fakeShort = "https://short.ly/" + Math.random().toString(36).slice(2, 7);
 
-        addResultToUI(value, fakeShort);
-        input.value = "";
+        async function shortenWithBitly(longUrl) {
+            const res = await fetch("https://api-ssl.bitly.com/v4/shorten", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `token`,
+                },
+                body: JSON.stringify({ long_Url: longUrl}),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+            throw new Error(data?.message || "Bitly request failed");
+        }
+        return data.link; //returns the short url
     });
+
+        
+   
 
     // Copy button (event delegation)
     resultsList.addEventListener("click", async (e) => {
