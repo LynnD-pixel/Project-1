@@ -32,8 +32,8 @@
     align-items: center;
 }
 
-.src-only {
-    position; absolute;
+.sr-only {
+    position: absolute;
     width:  1px;
     height: 1px;
     padding: 0;
@@ -43,3 +43,21 @@
     white-space: nowrap;
     border: 0;
 }
+
+/* Mobile Navbar */
+.header {
+    padding: 20px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.logo {
+    height: 28px;
+}
+
+

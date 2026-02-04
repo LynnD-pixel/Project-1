@@ -8,7 +8,7 @@ const resultsList = document.getElementById("resultsList");
 
 //Local Storage
 const STORAGE_KEY = "shortly.results";
-let savedLinks = [];
+let savedLinks = []; //id, originalurl, shorturl
 
 function savedLinks() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(savedLinks));
@@ -17,10 +17,6 @@ function loadLinks() {
     const stored = localStorage.getItem(STORAGE_KEY);
     savedLinks = stored? JSON.parse(stored) : [];
 }
-
-
-
-
 
 function showError(message) {
     errorE1.textContent = message;
@@ -40,15 +36,16 @@ function isValidUrl(value) {
     }
 }
 
-function addResultToUI(originalUrl, shortUrl) {
+function addResultToUI(linkObj) {
     const li = document.createElement("li");
     li.className = "result-item";
+    li.dataset.id = linkObj.id;
 
     li.innerHTML =
-        `<div class="result-original">${originalUrl}</div>
+        `<div class="result-original">${linkObj.originalUrl}</div>
          <div class= "result-right">
-           <a class= "result-short" href="${shortUrl}" target="_blank" rel="noreferrer">
-           ${shortUrl}
+           <a class= "result-short" href="${linkObj.shortUrl}" target="_blank" rel="noreferrer">
+           ${linkObj.shortUrl}
            </a>
            <button class="copy-btn" type="button">Copy</button>
         </div>`;
@@ -56,6 +53,13 @@ function addResultToUI(originalUrl, shortUrl) {
     resultsList.prepend(li);
 }
 
+
+function renderSavedLinks() {
+    resultsList.innerHTML = "";
+    savedLinks.slice().reverse().forEach(addResultToUI);
+}
+
+//BITLY API call
 async function shortenWithBitly(longUrl) {
     const res = await fetch("https://api-ssl.bitly.com/v4/shorten", {
         method: "POST",
@@ -80,17 +84,20 @@ async function shortenWithBitly(longUrl) {
 
         //Validation
         clearError();
-        if (value === "") {
-            showError("Please add a link");
-            return;
-        }
-        if (!isValidUrl(value)) {
-            showError("Please enter a valid URL");
-            return;
-        }
+        if (value === "") return showError("Please add a link");
+        if (!isValidUrl(value)) return showError("Please enter a valid URL");
         try {
             const shortUrl = await shortenWithBitly(value);
-            addResultToUI(value, shortUrl);
+            const linkObj = {
+                id: Date.now(),
+                originalUrl: value,
+                shortUrl: shortUrl,
+            };
+
+            savedLinks.push(linkObj);
+            savedLinks();
+
+            addResultToUI(linkObj);
             input.value = "";
         } catch (err) {
             showError(err.message);
@@ -101,13 +108,16 @@ async function shortenWithBitly(longUrl) {
 resultsList.addEventListener("click", async (e) => {
     const btn = e.target.closest(".copy-btn");
     if (!btn) return;
-
-    const shortLink = btn.parentElement.querySelector(".result-short").textContent;
+    const shortLink = btn.parentElement.querySelector(".result-short").textContent.trim();
     try {
         await navigator.clipboard.writeText(shortLink);
+        
+        document.querySelectorAll(".copy-btn").forEach((b) => (b.textContent ="Copy"));
         btn.textContent = "Copied!";
         } catch {
         btn.textContent = "Failed";
         }
     });
 
+loadLinks();
+renderSavedLinks();
