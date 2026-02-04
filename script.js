@@ -6,7 +6,21 @@ const input = document.getElementById("urlInput");
 const errorE1 = document.getElementById("urlError");
 const resultsList = document.getElementById("resultsList");
 
-const BITLY_TOKEN = "";
+//Local Storage
+const STORAGE_KEY = "shortly.results";
+let savedLinks = [];
+
+function savedLinks() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedLinks));
+}
+function loadLinks() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    savedLinks = stored? JSON.parse(stored) : [];
+}
+
+
+
+
 
 function showError(message) {
     errorE1.textContent = message;
@@ -49,7 +63,7 @@ async function shortenWithBitly(longUrl) {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${BITLY_TOKEN}`,
             },
-            body: JSON.stringify({ long_Url: longUrl}),
+            body: JSON.stringify({ long_url: longUrl}),
         });
 
         const data = await res.json();
