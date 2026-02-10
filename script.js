@@ -1,4 +1,5 @@
 import {BITLY_TOKEN} from "./secret.js"
+const USE_MOCK = true; // Set to false to use real Bitly API (make sure to add token in secret.js)
 
 //DOM
 const form = document.getElementById("shortenForm");
@@ -87,7 +88,8 @@ async function shortenWithBitly(longUrl) {
         if (value === "") return showError("Please add a link");
         if (!isValidUrl(value)) return showError("Please enter a valid URL");
         try {
-            const shortUrl = await shortenWithBitly(value);
+            const shortUrl = USE_MOCK ? `https://short.ly/${Math.random().toString(36).slice(2, 8)}` : await shortenWithBitly(value);
+            // const shortUrl = await shortenWithBitly(value);
             const linkObj = {
                 id: Date.now(),
                 originalUrl: value,
@@ -112,11 +114,19 @@ resultsList.addEventListener("click", async (e) => {
     try {
         await navigator.clipboard.writeText(shortLink);
 
-        document.querySelectorAll(".copy-btn").forEach((b) => (b.textContent ="Copy"));
+        document.querySelectorAll(".copy-btn").forEach((b) => {
+            b.textContent ="Copy";
+            b.classList.remove("copied");
+        });
         btn.textContent = "Copied!";
+        btn.classList.add("copied");
         } catch {
         btn.textContent = "Failed";
         }
+        setTimeout(() => {
+            btn.textContent = "Copy";
+            btn.classList.remove("copied");
+        }, 2000);
     });
 
 loadLinks();
@@ -128,29 +138,19 @@ const navToggle = document.getElementById("navToggle");
 const navMenu = document.getElementById("navMenu");
 
 if (navToggle && navMenu) {
-   if (navToggle.textContent.trim() === "") navToggle.textContent = "☰"; 
-   navToggle.addEventListener("click", () => {
+  if (navToggle.textContent.trim() === "") navToggle.textContent = "☰";
+
+  navToggle.addEventListener("click", () => {
     const isOpen = navMenu.classList.toggle("open");
     navToggle.setAttribute("aria-expanded", String(isOpen));
-//    navToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     navToggle.textContent = isOpen ? "✕" : "☰";
   });
+ //close menu after clicking a link
+//  navMenu.addEventListener("click", (e) => {
+//     if (e.target.tagName.toLowerCase() === "a") {
+//       navMenu.classList.remove("open");
+//       navToggle.setAttribute("aria-expanded", "false");
+//       navToggle.textContent = "☰";
+//     }
+//   });
 }
-
-//close menu after clicking a link
-navMenu.addEventListener("click", (e) => {
-  if (e.target.tagName.toLowerCase() === "a") {
-    navMenu.classList.remove("open");
-    navToggle.setAttribute("aria-expanded", "false");
-    // navToggle.setAttribute("aria-label", "Open menu");
-    navToggle.textContent = "☰";
-  }
-});
-
-document.querySelectorAll(".copy-btn").forEach((b) => {
-    b.textContent ="Copy";
-    b.classList.remove("copied");
-});
-
-btn.textContent = "Copied!";
-btn.classList.add("copied");

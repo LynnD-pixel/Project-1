@@ -159,7 +159,187 @@
     }
 }
 
-/* Results list wrapper */
+/*Hero section*/
+
+.hero {
+  padding: 28px 20px 90px;
+  display: grid;
+  gap: 26px;
+  align-items: center;
+  overflow: hidden; /* prevents image overflow showing scrollbars */
+}
+
+/* Text block */
+.hero-text h1 {
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: hsl(260, 8%, 14%);
+  margin: 0 0 14px;
+  text-align: center;
+}
+
+.hero-text p {
+  margin: 0 0 18px;
+  color: hsl(257, 7%, 63%);
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+
+.hero-text .primary {
+  display: inline-block;
+  padding: 14px 34px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: hsl(180, 66%, 49%);
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.hero-text .primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Center button on mobile */
+.hero-text {
+  text-align: center;
+}
+
+/* Image block uses background image */
+.hero-image {
+  height: 320px;
+  background-image: url("./images/illustration-working.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+  .hero {
+    padding: 50px 40px 110px;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+  }
+
+  .hero-text {
+    text-align: left;
+  }
+
+  .hero-text h1 {
+    font-size: 64px;
+    text-align: left;
+  }
+
+  .hero-text p {
+    font-size: 20px;
+    max-width: 520px;
+    text-align: left;
+  }
+
+  .hero-image {
+    height: 420px;
+    background-position: right center;
+  }
+}
+
+
+/* Shorten section (purple box) */
+
+.shorten {
+  padding: 0 20px;
+  /* This creates the “overlap” effect with the section above */
+  margin-top: -70px;
+  position: relative;
+  z-index: 2;
+}
+
+#shortenForm {
+  background: hsl(257, 27%, 26%);
+  background-image: url("./images/bg-shorten-mobile.svg");
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: cover;
+
+  border-radius: 12px;
+  padding: 22px;
+
+  display: grid;
+  gap: 14px;
+}
+
+#shortenForm input {
+  width: 100%;
+  padding: 14px 14px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  font-size: 16px;
+}
+
+#shortenForm input::placeholder {
+  color: hsl(257, 7%, 63%);
+}
+
+#shortenForm button[type="submit"] {
+  width: 100%;
+  padding: 14px 14px;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+
+  background: hsl(180, 66%, 49%);
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+#shortenForm button[type="submit"]:hover {
+  filter: brightness(1.08);
+}
+
+/* Error message spacing under input */
+#shortenForm .error {
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* When invalid */
+.input-error {
+  border-color: #ef4444 !important;
+}
+
+/* Desktop layout */
+@media (min-width: 900px) {
+  .shorten {
+    padding: 0 40px;
+    margin-top: -85px;
+  }
+
+  #shortenForm {
+    background-image: url("./images/bg-shorten-desktop.svg");
+    padding: 36px;
+    grid-template-columns: 1fr 180px;
+    align-items: start;
+    gap: 16px;
+  }
+
+  #shortenForm .input-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #shortenForm button[type="submit"] {
+    height: 52px;
+    padding: 0 18px;
+  }
+}
+
+
+/* Results section wrapper */
 .results {
   padding: 0 20px;
   margin-top: 18px;
@@ -175,8 +355,8 @@
   list-style: none;
   background: #fff;
   border-radius: 10px;
-  padding: 14px 14px;
-  margin: 14px 0;
+  padding: 14px;
+  margin: 12px 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -184,26 +364,26 @@
 
 /* Original URL (top line) */
 .result-original {
-  font-weight: 600;
+  font-weight: 700;
   color: hsl(260, 8%, 14%);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* Mobile divider line */
+/* Right side stack (mobile) */
 .result-right {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding-top: 12px;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 /* Short URL */
 .result-short {
   color: hsl(180, 66%, 49%);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -218,7 +398,7 @@
   border-radius: 8px;
   cursor: pointer;
   background: hsl(180, 66%, 49%);
-  color: white;
+  color: #fff;
   font-weight: 700;
 }
 
@@ -226,14 +406,11 @@
   filter: brightness(1.06);
 }
 
-/* keyboard focus visible */
-.copy-btn:focus-visible,
-.result-short:focus-visible {
-  outline: 3px solid rgba(42, 207, 207, 0.35);
-  outline-offset: 3px;
+.copy-btn.copied {
+  background: hsl(257, 27%, 26%);
 }
 
-/* Desktop: make it one row like the design */
+/* Desktop: make each result a single row */
 @media (min-width: 900px) {
   .result-item {
     flex-direction: row;
@@ -260,9 +437,4 @@
     width: 110px;
     padding: 10px 12px;
   }
-}
-
-/* Copied state of the copy button */
-.copy-btn.copied {
-  background: hsl(257, 27%, 26%);
 }
