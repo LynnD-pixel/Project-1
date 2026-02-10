@@ -10,14 +10,14 @@ const resultsList = document.getElementById("resultsList");
 const STORAGE_KEY = "shortly.results";
 let savedLinks = []; //id, originalurl, shorturl
 
-function savedLinks() {
+function saveLinks() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(savedLinks));
 }
 function loadLinks() {
     const stored = localStorage.getItem(STORAGE_KEY);
     savedLinks = stored? JSON.parse(stored) : [];
 }
-
+//Validation UI
 function showError(message) {
     errorE1.textContent = message;
     input.classList.add("input-error");
@@ -35,7 +35,7 @@ function isValidUrl(value) {
         return false;
     }
 }
-
+//Rendering UI
 function addResultToUI(linkObj) {
     const li = document.createElement("li");
     li.className = "result-item";
@@ -77,7 +77,7 @@ async function shortenWithBitly(longUrl) {
         return data.link; //returns the short url
     };
 
-    //Events
+    //Event listeners
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const value = input.value.trim();
@@ -95,7 +95,7 @@ async function shortenWithBitly(longUrl) {
             };
 
             savedLinks.push(linkObj);
-            savedLinks();
+            saveLinks();
 
             addResultToUI(linkObj);
             input.value = "";
@@ -111,7 +111,7 @@ resultsList.addEventListener("click", async (e) => {
     const shortLink = btn.parentElement.querySelector(".result-short").textContent.trim();
     try {
         await navigator.clipboard.writeText(shortLink);
-        
+
         document.querySelectorAll(".copy-btn").forEach((b) => (b.textContent ="Copy"));
         btn.textContent = "Copied!";
         } catch {
@@ -121,3 +121,36 @@ resultsList.addEventListener("click", async (e) => {
 
 loadLinks();
 renderSavedLinks();
+
+
+//Mobile nav toggle
+const navToggle = document.getElementById("navToggle");
+const navMenu = document.getElementById("navMenu");
+
+if (navToggle && navMenu) {
+   if (navToggle.textContent.trim() === "") navToggle.textContent = "☰"; 
+   navToggle.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+//    navToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    navToggle.textContent = isOpen ? "✕" : "☰";
+  });
+}
+
+//close menu after clicking a link
+navMenu.addEventListener("click", (e) => {
+  if (e.target.tagName.toLowerCase() === "a") {
+    navMenu.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    // navToggle.setAttribute("aria-label", "Open menu");
+    navToggle.textContent = "☰";
+  }
+});
+
+document.querySelectorAll(".copy-btn").forEach((b) => {
+    b.textContent ="Copy";
+    b.classList.remove("copied");
+});
+
+btn.textContent = "Copied!";
+btn.classList.add("copied");

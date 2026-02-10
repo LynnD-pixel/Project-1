@@ -56,8 +56,213 @@
     gap: 14px;
 }
 
+.header, .navbar {
+    position: relative;
+}
+
 .logo {
     height: 28px;
 }
 
+.nav-toggle {
+    border: 0;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
 
+.nav-menu {
+    display: none;
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 70px;
+    background: hsl(257, 27%, 26%); 
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.nav-menu.open {
+    display: block;
+}
+
+.nav-links,
+.nav-auth {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+
+.nav-auth {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-link {
+    background: transparent;
+    border: 0;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/*Desktop layout*/
+@media (min-width: 900px) {
+    .nav-toggle {
+        display: none;
+    }
+    .nav-menu {
+        display: flex;
+        position: static;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        gap: 22px;
+        flex: 1;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .nav-links {
+        flex-direction: row;
+        gap: 20px;
+        text-align: left;
+    }
+    .nav-links a:hover {
+        color: hsl(260, 8%, 14%);
+    }
+    .nav-auth {
+        flex-direction: row;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+    .btn-link {
+        color: hsl(257, 7%, 63%);
+    }
+    .btn-link:hover {
+        color: hsl(260, 8%, 14%);
+    }
+    .nav-links a {
+        color: hsl(257, 7%, 63%);
+        font-weight: 700;
+        text-decoration: none;
+    }
+}
+
+/* Results list wrapper */
+.results {
+  padding: 0 20px;
+  margin-top: 18px;
+}
+
+#resultsList {
+  padding: 0;
+  margin: 0;
+}
+
+/* Each result card */
+.result-item {
+  list-style: none;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 14px;
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Original URL (top line) */
+.result-original {
+  font-weight: 600;
+  color: hsl(260, 8%, 14%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Mobile divider line */
+.result-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Short URL */
+.result-short {
+  color: hsl(180, 66%, 49%);
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Copy button */
+.copy-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: hsl(180, 66%, 49%);
+  color: white;
+  font-weight: 700;
+}
+
+.copy-btn:hover {
+  filter: brightness(1.06);
+}
+
+/* keyboard focus visible */
+.copy-btn:focus-visible,
+.result-short:focus-visible {
+  outline: 3px solid rgba(42, 207, 207, 0.35);
+  outline-offset: 3px;
+}
+
+/* Desktop: make it one row like the design */
+@media (min-width: 900px) {
+  .result-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 18px;
+  }
+
+  .result-original {
+    flex: 1;
+    margin-right: 18px;
+  }
+
+  .result-right {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .copy-btn {
+    width: 110px;
+    padding: 10px 12px;
+  }
+}
+
+/* Copied state of the copy button */
+.copy-btn.copied {
+  background: hsl(257, 27%, 26%);
+}
