@@ -145,12 +145,5 @@ if (navToggle && navMenu) {
     navToggle.setAttribute("aria-expanded", String(isOpen));
     navToggle.textContent = isOpen ? "✕" : "☰";
   });
- //close menu after clicking a link
-//  navMenu.addEventListener("click", (e) => {
-//     if (e.target.tagName.toLowerCase() === "a") {
-//       navMenu.classList.remove("open");
-//       navToggle.setAttribute("aria-expanded", "false");
-//       navToggle.textContent = "☰";
-//     }
-//   });
+
 }

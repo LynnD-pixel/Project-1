@@ -1,3 +1,14 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #ffffff;
+  color: hsl(260, 8%, 14%);
+}
+
 .input-error {
     border: 2px solid #ef4444;
 
@@ -113,6 +124,8 @@
     color: white;
     font-weight: 700;
     cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
 }
 
 /*Desktop layout*/
@@ -187,8 +200,7 @@
   text-align: center;
 }
 
-
-.hero-text .primary {
+.primary {
   display: inline-block;
   padding: 14px 34px;
   border: 0;
@@ -198,9 +210,11 @@
   color: white;
   font-weight: 700;
   font-size: 16px;
+  text-decoration: none;
+  text-align: center;
 }
 
-.hero-text .primary:hover {
+.primary:hover {
   filter: brightness(1.08);
 }
 
@@ -577,6 +591,11 @@
   background-size: cover;
 }
 
+.cta h2 {
+  margin: 0 0 24px;
+  font-size: 28px;
+}
+
 /* Footer */
 .footer {
   background: hsl(260, 8%, 14%);
@@ -642,6 +661,10 @@
   .cta {
     padding: 90px 20px;
     background-image: url("./images/bg-boost-desktop.svg");
+  }
+
+  .cta h2 {
+    font-size: 40px;
   }
 
   .footer-brand {
