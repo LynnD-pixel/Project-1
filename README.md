@@ -1,4 +1,5 @@
 # Frontend Mentor - Shortly URL shortening API Challenge
+Deployment link = https://project-1-si73.vercel.app/?#shorten
 
 This project challenged me to combine responsive layout design with real API integration and browser storage, making it one of the most complete frontend applications I’ve built so far. I approached the project mobile-first, carefully structuring the HTML with semantic elements before layering in CSS. Recreating the layout from the design files required attention to spacing, background images, responsive breakpoints, and alignment details—especially the staggered feature cards and CTA section. I focused on building reusable utility classes, such as a shared .primary button style, to keep the styling consistent and maintainable across sections. As the layout grew, I refined my CSS organization to reduce duplication and improve readability.
 
