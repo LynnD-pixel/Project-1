@@ -101,8 +101,9 @@ body {
 .nav-auth {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
     text-align: center;
+    align-items: center;
 }
 
 .nav-links a {
@@ -161,6 +162,10 @@ body {
     }
     .btn-link {
         color: hsl(257, 7%, 63%);
+        padding: 14px 0;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
     }
     .btn-link:hover {
         color: hsl(260, 8%, 14%);

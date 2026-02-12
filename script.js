@@ -1,11 +1,12 @@
 import {BITLY_TOKEN} from "./secret.js"
-const USE_MOCK = true; // Set to false to use real Bitly API (make sure to add token in secret.js)
+const USE_MOCK = false; // false for  real API 
 
 //DOM
 const form = document.getElementById("shortenForm");
 const input = document.getElementById("urlInput");
 const errorE1 = document.getElementById("urlError");
 const resultsList = document.getElementById("resultsList");
+const submitBtn = document.querySelector(`button[type="submit"]`);
 
 //Local Storage
 const STORAGE_KEY = "shortly.results";
@@ -87,9 +88,12 @@ async function shortenWithBitly(longUrl) {
         clearError();
         if (value === "") return showError("Please add a link");
         if (!isValidUrl(value)) return showError("Please enter a valid URL");
+        //loading state
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Shortening...";
+
         try {
-            const shortUrl = USE_MOCK ? `https://short.ly/${Math.random().toString(36).slice(2, 8)}` : await shortenWithBitly(value);
-            // const shortUrl = await shortenWithBitly(value);
+            const shortUrl = await shortenWithBitly(value);
             const linkObj = {
                 id: Date.now(),
                 originalUrl: value,
@@ -103,6 +107,9 @@ async function shortenWithBitly(longUrl) {
             input.value = "";
         } catch (err) {
             showError(err.message);
+        }   finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Shorten It!";
         }
     });
 
